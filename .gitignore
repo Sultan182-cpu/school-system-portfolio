@@ -1,0 +1,40 @@
+# Dependencies and builds
+node_modules/
+.runtime/
+.next/
+out/
+coverage/
+
+# Environment files (examples are intentionally tracked)
+.env
+.env.*
+!.env.example
+
+# Test artifacts
+playwright-report/
+test-results/
+.vitest/
+
+# Local release-candidate backup artifacts
+backups/
+
+# Logs and temporary files
+*.log
+npm-debug.log*
+tmp/
+temp/
+
+# Supabase local state
+supabase/.branches/
+supabase/.temp/
+
+# Editors and operating systems
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+.vercel

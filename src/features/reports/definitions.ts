@@ -1,0 +1,116 @@
+import type { ReportDefinition, ReportKey } from "./types";
+
+const commonPriorities = ["low", "medium", "high", "urgent"] as const;
+
+export const reportDefinitions: Record<ReportKey, ReportDefinition> = {
+  academic: {
+    key: "academic", title: "التقرير الأكاديمي", href: "/reports/academic",
+    description: "الطلاب النشطون والتسجيلات وتوزيع الفصول والسعة الحالية.",
+    viewPermission: "reports.academic.view", exportPermission: "reports.academic.export",
+    metrics: [
+      { key: "active_students", label: "الطلاب النشطون", direction: "higher_is_better" },
+      { key: "new_students", label: "طلاب أضيفوا في الفترة", direction: "neutral" },
+      { key: "active_enrollments", label: "التسجيلات النشطة", direction: "higher_is_better" },
+      { key: "active_classrooms", label: "الفصول النشطة", direction: "neutral" },
+      { key: "students_without_active_enrollment", label: "بلا تسجيل نشط", direction: "lower_is_better" },
+    ],
+    columns: { stage_name: "المرحلة", grade_name: "الصف", classroom_name: "الفصل", classroom_code: "الرمز", enrolled: "المسجلون", capacity: "السعة", utilization_percent: "الإشغال %" },
+    statuses: ["active", "inactive", "archived"], filters: ["status", "grade_id", "classroom_id"],
+  },
+  student_attendance: {
+    key: "student_attendance", title: "تقرير حضور الطلاب", href: "/reports/attendance/students",
+    description: "السجلات القائمة والتغطية وحالات الحضور والأعذار المعتمدة دون افتراض سجل مفقود.",
+    viewPermission: "reports.student-attendance.view", exportPermission: "reports.student-attendance.export",
+    metrics: [
+      { key: "registers", label: "السجلات المنشأة", direction: "higher_is_better" },
+      { key: "expected_registers", label: "السجلات المتوقعة", direction: "neutral" },
+      { key: "approved_registers", label: "السجلات المعتمدة", direction: "higher_is_better" },
+      { key: "present", label: "حاضر", direction: "higher_is_better" },
+      { key: "absent", label: "غائب", direction: "lower_is_better" },
+      { key: "late", label: "متأخر", direction: "lower_is_better" },
+      { key: "early_leave", label: "انصراف مبكر", direction: "lower_is_better" },
+      { key: "approved_excuses", label: "أعذار معتمدة", direction: "neutral" },
+    ],
+    columns: { attendance_date: "التاريخ", status: "الحالة", total: "العدد" },
+    statuses: ["present", "absent", "late", "early_leave", "draft", "submitted", "approved", "locked"], filters: ["status", "classroom_id"],
+  },
+  staff_attendance: {
+    key: "staff_attendance", title: "تقرير حضور المعلمين والموظفين", href: "/reports/attendance/staff",
+    description: "أيام العمل المسجلة وحالات الحضور والأعذار مع إبراز فجوة الأيام غير المسجلة.",
+    viewPermission: "reports.staff-attendance.view", exportPermission: "reports.staff-attendance.export",
+    metrics: [
+      { key: "registers", label: "الأيام المسجلة", direction: "higher_is_better" },
+      { key: "expected_workdays", label: "أيام العمل المتوقعة", direction: "neutral" },
+      { key: "approved_registers", label: "السجلات المعتمدة", direction: "higher_is_better" },
+      { key: "present", label: "حاضر", direction: "higher_is_better" },
+      { key: "absent", label: "غائب", direction: "lower_is_better" },
+      { key: "late", label: "متأخر", direction: "lower_is_better" },
+      { key: "early_leave", label: "انصراف مبكر", direction: "lower_is_better" },
+      { key: "approved_excuses", label: "أعذار معتمدة", direction: "neutral" },
+    ],
+    columns: { attendance_date: "التاريخ", status: "الحالة", total: "العدد" },
+    statuses: ["present", "absent", "late", "early_leave", "draft", "submitted", "approved", "locked"], filters: ["status"],
+  },
+  follow_ups: {
+    key: "follow_ups", title: "تقرير المتابعات", href: "/reports/follow-ups",
+    description: "حجم المتابعات المفتوحة والمنجزة والمتأخرة حسب الأولوية ونوع الهدف.",
+    viewPermission: "reports.follow-ups.view", exportPermission: "reports.follow-ups.export",
+    metrics: [
+      { key: "created", label: "أُنشئت في الفترة", direction: "neutral" },
+      { key: "open", label: "مفتوحة", direction: "lower_is_better" },
+      { key: "completed", label: "مكتملة", direction: "higher_is_better" },
+      { key: "overdue", label: "متأخرة", direction: "lower_is_better" },
+      { key: "high_priority", label: "عالية الأولوية", direction: "lower_is_better" },
+    ],
+    columns: { status: "الحالة", priority: "الأولوية", target_type: "نوع الهدف", total: "العدد" },
+    statuses: ["new", "in_progress", "waiting", "completed", "cancelled"], priorities: commonPriorities, filters: ["status", "priority", "category_id"],
+  },
+  safety: {
+    key: "safety", title: "تقرير الأمن والسلامة", href: "/reports/safety",
+    description: "الجولات ومراجعتها والملاحظات المفتوحة ومستويات المخاطر ضمن نطاق الوصول الأصلي.",
+    viewPermission: "reports.safety.view", exportPermission: "reports.safety.export",
+    metrics: [
+      { key: "inspections", label: "الجولات", direction: "neutral" },
+      { key: "completed_inspections", label: "جولات مكتملة", direction: "higher_is_better" },
+      { key: "pending_review", label: "بانتظار المراجعة", direction: "lower_is_better" },
+      { key: "overdue_inspections", label: "جولات متأخرة", direction: "lower_is_better" },
+      { key: "open_findings", label: "ملاحظات مفتوحة", direction: "lower_is_better" },
+      { key: "critical_findings", label: "مخاطر حرجة", direction: "lower_is_better" },
+    ],
+    columns: { status: "الحالة", risk_level: "مستوى الخطر", severity: "الشدة", total: "العدد" },
+    statuses: ["open", "assigned", "in_progress", "resolved", "verified", "closed", "rejected", "cancelled", "scheduled", "submitted", "reviewed", "completed"], priorities: commonPriorities, filters: ["status", "priority", "location_id"],
+  },
+  assets: {
+    key: "assets", title: "تقرير العهد والأصول", href: "/reports/assets",
+    description: "لقطة تشغيلية لحالة الأصول والعهد وفروقات الجرد المتاحة لصاحب الصلاحية.",
+    viewPermission: "reports.assets.view", exportPermission: "reports.assets.export",
+    metrics: [
+      { key: "total_assets", label: "إجمالي الأصول", direction: "neutral" },
+      { key: "operational", label: "تعمل", direction: "higher_is_better" },
+      { key: "under_maintenance", label: "تحت الصيانة", direction: "lower_is_better" },
+      { key: "missing", label: "مفقودة", direction: "lower_is_better" },
+      { key: "active_assignments", label: "عهد نشطة", direction: "neutral" },
+      { key: "acquired_in_period", label: "أضيفت في الفترة", direction: "neutral" },
+      { key: "inventory_differences", label: "فروقات جرد معلقة", direction: "lower_is_better" },
+    ],
+    columns: { operational_status: "حالة التشغيل", condition: "الحالة الفنية", criticality: "الأهمية", total: "العدد" },
+    statuses: ["operational", "partially_operational", "out_of_service", "under_maintenance", "retired", "missing"], filters: ["status", "category_id", "location_id"],
+  },
+  maintenance: {
+    key: "maintenance", title: "تقرير بلاغات الصيانة", href: "/reports/maintenance",
+    description: "البلاغات المفتوحة والعاجلة والمتأخرة وأوامر العمل ضمن نطاق العرض الأصلي.",
+    viewPermission: "reports.maintenance.view", exportPermission: "reports.maintenance.export",
+    metrics: [
+      { key: "created", label: "بلاغات الفترة", direction: "neutral" },
+      { key: "open", label: "مفتوحة", direction: "lower_is_better" },
+      { key: "urgent", label: "عاجلة", direction: "lower_is_better" },
+      { key: "overdue", label: "متأخرة", direction: "lower_is_better" },
+      { key: "resolved", label: "محلولة/مغلقة", direction: "higher_is_better" },
+      { key: "active_work_orders", label: "أوامر عمل نشطة", direction: "neutral" },
+    ],
+    columns: { status: "الحالة", priority: "الأولوية", request_type: "نوع البلاغ", total: "العدد" },
+    statuses: ["reported", "triaged", "assigned", "in_progress", "on_hold", "resolved", "verified", "closed", "cancelled", "archived"], priorities: commonPriorities, filters: ["status", "priority", "location_id"],
+  },
+};
+
+export const reportList = Object.values(reportDefinitions);

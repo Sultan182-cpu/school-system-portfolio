@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><body style="font-family:Arial,sans-serif;line-height:1.8;color:#17213a">
+  <h2>رابط الدخول وقبول الدعوة</h2>
+  <p>هذا الحساب موجود مسبقًا. استخدم الرابط التالي للدخول ومراجعة دعوة المدرسة.</p>
+  <p><a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=magiclink&next=%2Fauth%2Finvite%3Finvitation%3D{{ .Data.invitation_id }}">الدخول ومراجعة الدعوة</a></p>
+  <p>لا تشارك الرابط. تجاهل الرسالة إذا لم تتوقعها.</p>
+</body></html>
