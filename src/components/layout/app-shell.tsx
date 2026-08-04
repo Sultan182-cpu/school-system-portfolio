@@ -88,15 +88,13 @@ function AccountMenu({ context }: { context: AppContext }) {
             </Link>
           </DropdownMenu.Item>
           <form action={logoutAction}>
-            <DropdownMenu.Item asChild>
-              <button
-                type="submit"
-                className="flex min-h-10 w-full cursor-pointer items-center gap-2 rounded-xl px-3 text-sm text-[var(--danger)] outline-none hover:bg-[var(--danger-soft)] focus:bg-[var(--danger-soft)]"
-              >
-                <LogOut aria-hidden="true" className="size-4" />
-                تسجيل الخروج
-              </button>
-            </DropdownMenu.Item>
+            <button
+              type="submit"
+              className="flex min-h-10 w-full cursor-pointer items-center gap-2 rounded-xl px-3 text-sm text-[var(--danger)] outline-none hover:bg-[var(--danger-soft)] focus:bg-[var(--danger-soft)]"
+            >
+              <LogOut aria-hidden="true" className="size-4" />
+              تسجيل الخروج
+            </button>
           </form>
         </DropdownMenu.Content>
       </DropdownMenu.Portal>
@@ -162,7 +160,6 @@ export function AppShell({
   const pathname = usePathname();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const title = pageTitle(pathname);
-  const isStaging = process.env.NEXT_PUBLIC_DEPLOYMENT_ENV === "staging";
 
   return (
     <div className="min-h-screen">
@@ -250,12 +247,6 @@ export function AppShell({
             <AccountMenu context={context} />
           </div>
         </header>
-
-        {isStaging ? (
-          <div className="border-b border-amber-300 bg-amber-50 px-5 py-2 text-center text-xs font-bold text-amber-950">
-            بيئة تجريبية — لا تدخل بيانات حقيقية
-          </div>
-        ) : null}
 
         {context.preview ? (
           <div className="border-b border-[#b9dcef] bg-[var(--info-soft)] px-5 py-2 text-center text-xs font-semibold text-[var(--interactive)]">

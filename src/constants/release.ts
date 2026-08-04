@@ -1,4 +1,4 @@
 export const releaseInfo = {
-  version: "1.0.0-rc.2",
-  milestone: "المرحلة 6 — البوابة B1 التجريبية",
+  version: "portfolio-demo-v1",
+  milestone: "المرحلة 6 — Public Portfolio Demo",
 } as const;

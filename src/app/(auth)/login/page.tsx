@@ -51,12 +51,12 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
           </p>
           <div className="mt-10 flex items-center gap-3 text-sm text-white/70">
             <Sparkles aria-hidden="true" className="size-5 text-[#74c8ef]" />
-            <span>مصمم لبيئة المدارس في المملكة العربية السعودية</span>
+            <span>Portfolio Demo ببيانات وهمية لأغراض العرض التقني</span>
           </div>
         </div>
 
         <p className="relative z-10 text-sm text-white/50">
-          الإصدار المرشح {releaseInfo.version} — البوابة A
+          {releaseInfo.version} — Public Portfolio Demo
         </p>
       </section>
 
@@ -75,6 +75,10 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
             </p>
           </div>
           <LoginForm {...(nextPath ? { nextPath } : {})} />
+          <div className="mt-7 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-center text-sm leading-6 text-amber-950">
+            هذا النظام مشروع Portfolio للعرض التقني، والبيانات الظاهرة فيه
+            وهمية بالكامل. ليس نظامًا تشغيليًا لمدرسة حقيقية.
+          </div>
           <p className="mt-8 border-t border-[var(--outline)] pt-6 text-center text-xs text-[var(--ink-muted)]">
             © 2026 نظام المتابعة المدرسية. جميع الحقوق محفوظة.
           </p>

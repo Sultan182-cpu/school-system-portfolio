@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Sans_Arabic } from "next/font/google";
+import { DemoBanner } from "@/components/demo-banner";
 import "./globals.css";
 
 const arabicFont = IBM_Plex_Sans_Arabic({
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
     template: "%s | نظام المتابعة المدرسية",
   },
   description:
-    "أساس آمن وحديث لإدارة ومتابعة المدارس باللغة العربية.",
+    "نسخة Portfolio تجريبية لعرض نظام عربي آمن لإدارة ومتابعة المدارس.",
   robots: {
     index: false,
     follow: false,
@@ -34,7 +35,10 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="ar" dir="rtl" className={arabicFont.variable}>
-      <body>{children}</body>
+      <body>
+        <DemoBanner />
+        {children}
+      </body>
     </html>
   );
 }
